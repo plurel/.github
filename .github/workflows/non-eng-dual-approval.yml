@@ -1,6 +1,6 @@
 name: Non-eng engineering approvals
 
-# Org-level ruleset workflow (lives in plurel-company/.github).
+# Org-level ruleset workflow (lives in plurel/.github).
 #
 # If the PR author is an active member of the org team `engineering`, the
 # check passes. Bot-authored PRs (user type Bot) also pass. Everyone else
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      ORG: plurel-company
+      ORG: plurel
       ENGINEERING_TEAM: engineering
       REQUIRED_ENG_APPROVALS: "2"
       TEAM_TOKEN: ${{ secrets.ORG_TEAM_READ_TOKEN }}
@@ -59,7 +59,7 @@ jobs:
       # Always check out the workflow source repo, not the PR repository.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: plurel-company/.github
+          repository: plurel/.github
           ref: main
           path: workflow-src
           persist-credentials: false
