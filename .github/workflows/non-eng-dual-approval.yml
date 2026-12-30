@@ -24,6 +24,14 @@ name: Non-eng engineering approvals
 # events in repositories other than this source repo. Checkout always
 # fetches this source repo; the default checkout would be the PR repo,
 # which does not contain the script.
+#
+# Runner: GitHub-hosted, unless plurel-app has the Actions variable
+# APPROVALS_RUNNER set to `mac-mini`. Then plurel-app's runs use the
+# self-hosted runner labeled plurel-approvals, which runs nothing else. The
+# variable only picks between these two runners, and no other repository can
+# leave the hosted one. Set it only when that runner is online, because a job
+# with no matching runner waits. Setup and the way back: plurel-app
+# docs/ops/deployment.md, "Runner pools".
 
 on:
   pull_request:
@@ -41,7 +49,11 @@ jobs:
   non-eng-engineering-approvals:
     name: Non-eng engineering approvals
     if: true
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository == 'plurel/plurel-app'
+      && vars.APPROVALS_RUNNER == 'mac-mini'
+      && fromJSON('["self-hosted", "macOS", "ARM64", "plurel-approvals"]')
+      || 'ubuntu-latest' }}
     timeout-minutes: 5
     env:
       ORG: plurel
@@ -55,6 +67,12 @@ jobs:
       REPO: ${{ github.repository }}
       GITHUB_API_TOKEN: ${{ github.token }}
     steps:
+      # The runner's guard admits a job by these values. They are public.
+      - name: Show which workflow this run came from
+        run: |
+          printf '%s\n' "repository: $GITHUB_REPOSITORY" \
+            "event: $GITHUB_EVENT_NAME" "workflow: $GITHUB_WORKFLOW_REF" \
+            "runner: $RUNNER_ENVIRONMENT $RUNNER_NAME"
       # Pinned to the same commit as plurel-app .github/workflows/ci.yml.
       # Always check out the workflow source repo, not the PR repository.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
