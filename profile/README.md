@@ -1,11 +1,7 @@
-<div align="center">
-
 # Plurel
 
-**Group payments, made effortless.** 💸
+Building the future of social finance.
 
-Read more about us at **[plurelinc.com](https://plurelinc.com)**
+Starting with group payments: everyone pays their share first, then one card pays the bill.
 
-<sub>🌴 Made in Southern California · © 2026 Plurel Inc.</sub>
-
-</div>
+[plurelinc.com](https://plurelinc.com)
